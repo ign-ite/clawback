@@ -1,4 +1,4 @@
-"""Leakwatch: find money leaking out of accounts payable."""
+"""Clawback: find money leaking out of accounts payable."""
 import html
 import json
 import os
@@ -20,11 +20,11 @@ from leakage.score import (REVIEW_PENALTY, miss_reasons, scorecard, top_n_share,
 ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 VENDORS = ROOT / "shared" / "vendors.csv"
-EXTRACTIONS = Path(os.environ.get("LEAKWATCH_EXTRACTIONS", ROOT / "contracts" / "extractions.json"))
+EXTRACTIONS = Path(os.environ.get("CLAWBACK_EXTRACTIONS", ROOT / "contracts" / "extractions.json"))
 CHECK_LABELS = {"exact_duplicate": "Exact duplicate", "ocr_duplicate": "OCR duplicate",
                 "price_overcharge": "Price overcharge"}
 
-st.set_page_config(page_title="Leakwatch", layout="wide")
+st.set_page_config(page_title="Clawback", layout="wide")
 
 
 @st.cache_data
@@ -218,7 +218,7 @@ def contracts_tab() -> None:
         st.dataframe(usage, hide_index=True)
 
 
-st.title("Leakwatch")
+st.title("Clawback")
 st.caption("Finding money that leaks out of accounts payable: duplicate payments, "
            "overcharges and contract terms that were never applied.")
 if EXTRACTIONS.exists():

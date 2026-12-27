@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def run_app(monkeypatch, extractions_path):
-    monkeypatch.setenv("LEAKWATCH_EXTRACTIONS", str(extractions_path))
+    monkeypatch.setenv("CLAWBACK_EXTRACTIONS", str(extractions_path))
     return AppTest.from_file("../app.py", default_timeout=60).run()
 
 
